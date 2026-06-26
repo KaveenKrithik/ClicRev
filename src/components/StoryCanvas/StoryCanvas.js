@@ -5,7 +5,7 @@ import { Canvas } from '@react-three/fiber';
 import { Environment } from '@react-three/drei';
 import { EffectComposer, Bloom, ChromaticAberration, Noise } from '@react-three/postprocessing';
 import { BlendFunction } from 'postprocessing';
-import GlassShards from './GlassShards';
+import OfficeScene from './OfficeScene';
 
 export default function StoryCanvas() {
   return (
@@ -20,27 +20,19 @@ export default function StoryCanvas() {
       background: 'var(--bg-primary)'
     }}>
       <Canvas camera={{ position: [0, 0, 30], fov: 60 }} dpr={[1, 2]}>
-        {/* Soft lighting */}
-        <ambientLight intensity={0.4} />
-        <directionalLight position={[10, 10, 5]} intensity={2} />
-        
-        {/* Environment mapping is crucial for the Glass Material to reflect something */}
+        {/* Environment mapping is crucial for realistic reflections */}
         <Environment preset="city" />
         
-        {/* The GSAP Scroll-bound Glass Physics Engine */}
-        <GlassShards />
+        {/* The GSAP Scroll-bound Office Environment */}
+        <OfficeScene />
 
         <EffectComposer disableNormalPass>
           <Bloom
-            luminanceThreshold={0.5}
+            luminanceThreshold={0.8}
             mipmapBlur
-            intensity={1.0}
+            intensity={0.2}
           />
-          <ChromaticAberration
-            blendFunction={BlendFunction.NORMAL}
-            offset={[0.003, 0.003]}
-          />
-          <Noise opacity={0.04} />
+          <Noise opacity={0.02} />
         </EffectComposer>
       </Canvas>
     </div>
